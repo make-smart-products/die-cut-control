@@ -13,38 +13,65 @@
 ## Требования
 
 - Python 3.10+
+- Git
 - Windows / macOS / Linux
 
 ## Установка
 
+Клонируйте репозиторий и перейдите в его папку.
+
 ```bash
-cd C:\Users\effre\projects\die-cut-control
+git clone https://github.com/make-smart-products/die-cut-control.git
+cd die-cut-control
+```
+
+**Windows (PowerShell)**
+
+```powershell
 python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
 
-# Windows
-.venv\Scripts\activate
+**macOS и Linux**
 
-# macOS / Linux
-source .venv/bin/activate
-
-pip install -r requirements.txt
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
 ```
 
 ## Запуск
 
+Выполняйте команды из папки `die-cut-control`.
+
 ### Один файл
 
+**Windows (PowerShell)**
+
+```powershell
+.\.venv\Scripts\python.exe generate_contour.py examples/usergroups.png -o out/usergroups_cut.pdf --preview out/usergroups_preview.png
+```
+
+**macOS и Linux**
+
 ```bash
-python generate_contour.py examples/usergroups.png -o out/usergroups_cut.pdf --preview out/usergroups_preview.png
+.venv/bin/python generate_contour.py examples/usergroups.png -o out/usergroups_cut.pdf --preview out/usergroups_preview.png
 ```
 
 ### Все примеры из `examples/`
 
-```bash
-python run_examples.py
+**Windows (PowerShell)**
+
+```powershell
+.\.venv\Scripts\python.exe run_examples.py
 ```
 
-Результаты сохраняются в папку `out/`:
+**macOS и Linux**
+
+```bash
+.venv/bin/python run_examples.py
+```
+
+В папке `out/` появятся два файла для каждого примера.
 - `*_cut.pdf` — векторный PDF с CutContour
 - `*_preview.png` — PNG с наложенным контуром для визуальной проверки
 
@@ -97,6 +124,6 @@ die-cut-control/
 
 ## Проверка результата
 
-1. Запустите `python run_examples.py`.
+1. Выполните команду из раздела «Все примеры».
 2. Откройте `out/*_preview.png` — красный контур должен идти по кайме или снаружи силуэта (~3 мм).
 3. Откройте `out/*_cut.pdf` в Illustrator — слой/объект с spot `CutContour` должен быть векторным.
